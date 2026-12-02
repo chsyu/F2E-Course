@@ -14,7 +14,7 @@
 
 - 僅使用 `const` 與 `let`（優先使用 `const`），**嚴禁使用 `var`**。
 - 全面採用箭頭函式、解構賦值、展開運算子 (`...`)、可選串連 (`?.`) 與空值合併 (`??`)。
-- **ES Modules 分級適用**：`wk6/Gg_ESModules`、`wkD/M1`～`Mc` 與期末專題全面採用原生 ES Modules (`<script type="module">`、`import` / `export`)，本地模組直接使用相對路徑（如 `./firebaseConfig.js`），Firebase SDK 採用官方瀏覽器模組 URL 寫法（`https://www.gstatic.com/firebasejs/13.4.0/firebase-*.js`），不使用 Import Map；僅 `wkD/M1_helloFirebase` 保留 `index.conventional.html` 與 `js/script.conventional.js` 作為傳統 Compat 寫法對照。維護既有 classic `<script defer>` 範例（如 `wk4`～`wkB`）時應保持原本載入方式，避免同頁混用全域腳本與模組。
+- **ES Modules 分級適用**：`wk6/Gg_ESModules`、`wkD/M1`～`Md` 與期末專題全面採用原生 ES Modules (`<script type="module">`、`import` / `export`)，本地模組直接使用相對路徑（如 `./firebaseConfig.js`），Firebase SDK 採用官方瀏覽器模組 URL 寫法（`https://www.gstatic.com/firebasejs/13.4.0/firebase-*.js`），不使用 Import Map；僅 `wkD/M1_helloFirebase` 保留 `index.conventional.html` 與 `js/script.conventional.js` 作為傳統 Compat 寫法對照。維護既有 classic `<script defer>` 範例（如 `wk4`～`wkB`）時應保持原本載入方式，避免同頁混用全域腳本與模組。
 - 非同步處理一律使用 `async / await`，避免回呼地獄（Callback Hell）與裸露的 `.then()` 鏈；教材中僅在需要向使用者顯示後端錯誤訊息（如登入／註冊失敗）或離線快取容錯時才加上 `try / catch`，一般資料庫讀寫範例保持精簡不包 `try / catch`。
 
 ### Web Platform API 優先原則（原生能力最大化）

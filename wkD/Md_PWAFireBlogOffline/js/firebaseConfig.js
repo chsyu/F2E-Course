@@ -1,5 +1,5 @@
 /**
- * Firebase 設定模組（js/firebaseConfig.js）— Mc 離線快取版
+ * Firebase 設定模組（js/firebaseConfig.js）— Md 離線快取版
  * 採用 Firebase v13 Modular persistentLocalCache，讓曾同步過的 Firestore 文件可於離線回顯。
  */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
