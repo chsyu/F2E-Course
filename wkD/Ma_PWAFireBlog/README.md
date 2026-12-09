@@ -1,7 +1,7 @@
 # Ma：Web App Manifest 教學說明
 
 > 對應範例：`wkD/Ma_PWAFireBlog`  
-> 系列位置：**Ma（可安裝外觀）→ Mb（Service Worker）→ Mc（版本更新）→ Md（離線快取）**
+> 系列位置：**Ma（可安裝外觀）→ Mb（SW 註冊／透明攔截）→ Mc（版本更新）→ Md（離線快取，含更新）**
 
 本篇只講 **Ma 的 `manifest.webmanifest`**：它決定「這是什麼 App、圖示長怎樣、開啟後像不像原生應用」。Ma **還沒有** Service Worker，也還沒做離線。
 
@@ -13,10 +13,12 @@ PWA 常被拆成三塊能力：
 
 | 能力 | 關鍵技術 | 本系列 |
 |------|----------|--------|
-| 可安裝、有 App 名稱與圖示 | Web App Manifest | **Ma** |
-| 背景攔截網路 | Service Worker | Mb |
+| 可安裝、有 App 名稱與圖示 | Web App Manifest | **Ma**（安裝用瀏覽器選單） |
+| 註冊 SW、透明攔截 fetch | Service Worker | Mb |
 | 偵測新版本、提示重新啟動 | SW 檔案 hash／waiting | Mc |
-| 離線仍能開殼頁／快取資源 | Cache API + SW 策略 | Md |
+| 離線殼頁／快取（並繼承更新） | Cache API + SW 策略 | Md |
+
+本系列主線**不教**頁內 `beforeinstallprompt` 自訂安裝鈕（可當加分選讀）；安裝驗收固定在 Ma。
 
 Manifest 是一份 **JSON**，告訴瀏覽器與作業系統：
 
@@ -196,8 +198,8 @@ Ma 準備了三種宣告：
 
 | 項目 | Ma | 之後 |
 |------|----|------|
-| Service Worker | 無 | Mb 註冊；Mc 教更新；Md 才做快取 |
-| 頁內「安裝 App」按鈕 | 無 | Mb 用 `beforeinstallprompt` |
+| Service Worker | 無 | Mb 註冊；Mc 教更新；Md 做快取並保留更新 |
+| 頁內「安裝 App」按鈕 | 無（用瀏覽器選單） | 本系列主線皆不做 BIP |
 | 離線可用 | 無 | Md |
 
 因此 Ma 的驗收建議是：
@@ -229,7 +231,7 @@ Ma 準備了三種宣告：
 2. 打開任一 HTML，指出 `link rel="manifest"` 與 `theme-color`／Apple meta 的分工。
 3. Chrome DevTools → Application → Manifest，現場看解析結果與 icon。
 4. Live Server 開啟 → 選單安裝 → 主畫面啟動，對照 `start_url` 與 `standalone`。
-5. 結語預告：Mb 會加 SW 與自訂安裝鈕；Mc 教版本更新；Md 才會斷網仍能開殼頁。
+5. 結語預告：Mb 會掛上透明 SW；Mc 教版本更新；Md 才會斷網仍能開殼頁（並保留更新）。
 
 ---
 

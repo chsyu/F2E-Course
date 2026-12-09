@@ -1,8 +1,9 @@
 /**
- * Md：App Shell 預快取 + 執行期快取策略。
- * 靜態資源 cache-first；導航 network-first（失敗回殼或 offline.html）。
+ * Md：Mc 的更新生命週期 + App Shell 預快取與執行期策略。
+ * 課堂演示：改 APP_HASH（例如 v1→v2）會觸發「重新啟動」；離線走 cache／offline.html。
  */
-const SHELL_CACHE = "fireblog-shell-v2";
+const APP_HASH = "v1"; // 課堂演示：改成 v2、v3… 就會觸發更新提示
+const SHELL_CACHE = `fireblog-shell-${APP_HASH}`;
 const IMAGE_CACHE = "fireblog-images-v1";
 
 const SHELL_ASSETS = [
@@ -23,16 +24,18 @@ const SHELL_ASSETS = [
 ];
 
 self.addEventListener("install", (event) => {
+  console.log("[SW] install", APP_HASH);
+  // 刻意不呼叫 skipWaiting()，與 Mc 相同：等頁面按「重新啟動」
   event.waitUntil(
     (async () => {
       const cache = await caches.open(SHELL_CACHE);
       await cache.addAll(SHELL_ASSETS);
-      self.skipWaiting();
     })()
   );
 });
 
 self.addEventListener("activate", (event) => {
+  console.log("[SW] activate", APP_HASH);
   event.waitUntil(
     (async () => {
       const keys = await caches.keys();
@@ -44,6 +47,12 @@ self.addEventListener("activate", (event) => {
       await self.clients.claim();
     })()
   );
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
 });
 
 const isNavigationRequest = (request) =>

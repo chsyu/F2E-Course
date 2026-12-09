@@ -1,10 +1,33 @@
 /**
- * Md：註冊 Service Worker、自訂安裝按鈕，以及 online／offline 提示橫幅。
+ * Md：Mc 的更新提示 + 離線橫幅。
+ * 安裝仍請用 Ma 選單；快取策略在 service-worker.js。
  */
-const installBtn = document.querySelector("#installBtn");
-const installHint = document.querySelector("#installHint");
+const updateBanner = document.querySelector("#updateBanner");
+const reloadBtn = document.querySelector("#reloadBtn");
 const offlineBanner = document.querySelector("#offlineBanner");
-let deferredPrompt = null;
+let waitingWorker = null;
+
+const showUpdateBanner = (worker) => {
+  waitingWorker = worker;
+  if (updateBanner) {
+    updateBanner.hidden = false;
+  }
+};
+
+const watchWaitingWorker = (worker) => {
+  if (!worker) return;
+
+  worker.addEventListener("statechange", () => {
+    if (worker.state === "installed" && navigator.serviceWorker.controller) {
+      showUpdateBanner(worker);
+    }
+  });
+};
+
+const syncOfflineBanner = () => {
+  if (!offlineBanner) return;
+  offlineBanner.hidden = navigator.onLine;
+};
 
 const registerServiceWorker = async () => {
   if (!("serviceWorker" in navigator)) {
@@ -14,64 +37,31 @@ const registerServiceWorker = async () => {
 
   try {
     const registration = await navigator.serviceWorker.register("./service-worker.js");
-    console.log("Service Worker 註冊成功，scope:", registration.scope);
+    console.log("SW scope:", registration.scope);
+
+    if (registration.waiting && navigator.serviceWorker.controller) {
+      showUpdateBanner(registration.waiting);
+    }
+
+    registration.addEventListener("updatefound", () => {
+      watchWaitingWorker(registration.installing);
+    });
+
+    registration.update();
   } catch (error) {
-    console.error("Service Worker 註冊失敗:", error);
+    console.error("SW 註冊失敗:", error);
   }
 };
 
-const hideInstallUi = () => {
-  if (installBtn) {
-    installBtn.hidden = true;
-  }
-};
-
-const showInstallFallbackHint = () => {
-  if (!installHint || deferredPrompt) return;
-  installHint.hidden = false;
-};
-
-const syncOfflineBanner = () => {
-  if (!offlineBanner) return;
-  offlineBanner.hidden = navigator.onLine;
-};
-
-window.addEventListener("beforeinstallprompt", (event) => {
-  event.preventDefault();
-  deferredPrompt = event;
-  if (installBtn) {
-    installBtn.hidden = false;
-  }
-  if (installHint) {
-    installHint.hidden = true;
-  }
+reloadBtn?.addEventListener("click", () => {
+  waitingWorker?.postMessage("SKIP_WAITING");
 });
 
-window.addEventListener("appinstalled", () => {
-  deferredPrompt = null;
-  hideInstallUi();
-  if (installHint) {
-    installHint.hidden = true;
-  }
-  console.log("FireBlog 已安裝");
-});
-
-installBtn?.addEventListener("click", async () => {
-  if (!deferredPrompt) {
-    showInstallFallbackHint();
-    return;
-  }
-
-  try {
-    deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    console.log("安裝結果:", outcome);
-  } catch (error) {
-    console.error("安裝提示失敗:", error);
-  } finally {
-    deferredPrompt = null;
-    hideInstallUi();
-  }
+let isReloading = false;
+navigator.serviceWorker?.addEventListener("controllerchange", () => {
+  if (isReloading) return;
+  isReloading = true;
+  window.location.reload();
 });
 
 window.addEventListener("online", syncOfflineBanner);
@@ -79,4 +69,3 @@ window.addEventListener("offline", syncOfflineBanner);
 
 registerServiceWorker();
 syncOfflineBanner();
-window.setTimeout(showInstallFallbackHint, 8000);
