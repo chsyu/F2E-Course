@@ -20,7 +20,7 @@ const createBlogCard = (blog, index) => {
     ? `<img src="${blog.image}" alt="${blog.title || ''}" width="640" height="400" loading="lazy">`
     : '';
 
-  blogCardsContainer.insertAdjacentHTML('beforeend', `
+  return `
     <article class="post-row">
       <a class="post-row__link" href="blog.html?id=${encodeURIComponent(index)}">
         <div class="post-row__media">${mediaHtml}</div>
@@ -32,14 +32,12 @@ const createBlogCard = (blog, index) => {
         </div>
       </a>
     </article>
-  `);
+  `;
 };
 
 if (!Array.isArray(blogsData) || blogsData.length === 0) {
   showEmptyState();
 } else {
-  blogCardsContainer.innerHTML = '';
-  blogsData.forEach((blog, index) => {
-    createBlogCard(blog, index);
-  });
+  // map 會把 index 傳給第二個參數，文章連結才能對應 blogsData 的位置
+  blogCardsContainer.innerHTML = blogsData.map(createBlogCard).join('');
 }

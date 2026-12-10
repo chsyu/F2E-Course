@@ -20,8 +20,7 @@ const createBlogCard = (blog) => {
     ? `<img src="${blog.image}" alt="${blog.title || ''}" width="640" height="400" loading="lazy">`
     : '';
 
-  // 教學註記：此處為本機靜態假資料，允許使用樣板字面值搭配 insertAdjacentHTML 聚焦模組拆檔重點
-  blogCardsContainer.insertAdjacentHTML('beforeend', `
+  return `
     <article class="post-row">
       <a class="post-row__link" href="#">
         <div class="post-row__media">${mediaHtml}</div>
@@ -33,14 +32,11 @@ const createBlogCard = (blog) => {
         </div>
       </a>
     </article>
-  `);
+  `;
 };
 
 if (!Array.isArray(blogsData) || blogsData.length === 0) {
   showEmptyState();
 } else {
-  blogCardsContainer.innerHTML = '';
-  blogsData.forEach((blog) => {
-    createBlogCard(blog);
-  });
+  blogCardsContainer.innerHTML = blogsData.map(createBlogCard).join('');
 }

@@ -34,7 +34,7 @@ const createBlogCard = (blog, blogId) => {
     ? `<img src="${blog.image}" alt="${blog.title || ''}" width="640" height="400" loading="lazy">`
     : '';
 
-  blogCardsContainer.insertAdjacentHTML('beforeend', `
+  return `
     <article class="post-row">
       <a class="post-row__link" href="blog.html?id=${encodeURIComponent(blogId)}">
         <div class="post-row__media">${mediaHtml}</div>
@@ -46,7 +46,7 @@ const createBlogCard = (blog, blogId) => {
         </div>
       </a>
     </article>
-  `);
+  `;
 };
 
 const blogsQuery = query(blogsRef, orderBy('createdAt', 'desc'));
@@ -58,8 +58,7 @@ loadingIndicator.classList.add('is-hidden', 'hidden');
 if (querySnapshot.empty) {
   showEmptyState();
 } else {
-  blogCardsContainer.innerHTML = '';
-  querySnapshot.forEach((item) => {
-    createBlogCard(item.data(), item.id);
-  });
+  blogCardsContainer.innerHTML = querySnapshot.docs
+    .map((item) => createBlogCard(item.data(), item.id))
+    .join('');
 }

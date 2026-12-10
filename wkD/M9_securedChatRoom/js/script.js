@@ -123,15 +123,14 @@ if (messageField) {
 
 if (messageList) {
   onSnapshot(messagesQuery, (querySnapshot) => {
-    let html = '';
-    querySnapshot.forEach((item) => {
-      const data = item.data();
-      const senderName = data.senderName || 'anonymous';
-      const message = data.message ?? '';
-
-      html += `<li class="message-item"><strong class="chat-username">${senderName}:</strong> ${message}</li>`;
-    });
-    messageList.innerHTML = html;
+    messageList.innerHTML = querySnapshot.docs
+      .map((item) => {
+        const data = item.data();
+        const senderName = data.senderName || 'anonymous';
+        const message = data.message ?? '';
+        return `<li class="message-item"><strong class="chat-username">${senderName}:</strong> ${message}</li>`;
+      })
+      .join('');
     messageList.scrollTop = messageList.scrollHeight;
   });
 }

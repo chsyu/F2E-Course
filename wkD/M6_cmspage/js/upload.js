@@ -134,7 +134,7 @@ const createBlogListItem = (blog, blogId) => {
 
   const categoryPart = blog.category ? ` · ${blog.category}` : '';
 
-  blogListContainer.insertAdjacentHTML('beforeend', `
+  return `
     <div class="cms-item" data-blog-id="${blogId}">
       <div>
         <h3 class="cms-item__title">
@@ -144,7 +144,7 @@ const createBlogListItem = (blog, blogId) => {
       </div>
       <button type="button" class="delete-blog-btn btn btn-danger btn-sm" data-blog-id="${blogId}" title="刪除此文章">刪除</button>
     </div>
-  `);
+  `;
 };
 
 const deleteBlog = (blogId) => {
@@ -234,11 +234,9 @@ onSnapshot(
 
     emptyListState.classList.add('is-hidden', 'hidden');
     blogListContainer.classList.remove('is-hidden', 'hidden');
-    blogListContainer.innerHTML = '';
-
-    querySnapshot.forEach((item) => {
-      createBlogListItem(item.data(), item.id);
-    });
+    blogListContainer.innerHTML = querySnapshot.docs
+      .map((item) => createBlogListItem(item.data(), item.id))
+      .join('');
   },
   (error) => {
     console.error('監聽文章列表時發生錯誤:', error);
