@@ -5,7 +5,7 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebas
 import { getFirestore } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
 const firebaseConfig = {
-  apiKey: 'AIzaSyAwIZ1CqRVFCBLvQhUwfgPSKVKTIm6_ZM',
+  apiKey: 'AIzaSyAwIZ1CqRVFCBLvQhUwfgPSKVKHTLm6_ZM',
   authDomain: 'f2e2026.firebaseapp.com',
   projectId: 'f2e2026',
   storageBucket: 'f2e2026.firebasestorage.app',
