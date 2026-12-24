@@ -1,0 +1,11 @@
+---
+description: Point UI work at the project's frontend-design specification
+globs: **/*.{jsx,css,html}
+alwaysApply: false
+---
+
+# Design
+
+- Read `rules/frontend-design.md` before designing or restyling a page.
+- Keep one primary action, natural green, sans-serif type, and quiet sections.
+- Do not add extra badges, gradient heroes, or identical rounded cards.

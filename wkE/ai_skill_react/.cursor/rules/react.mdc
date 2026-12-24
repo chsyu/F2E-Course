@@ -1,0 +1,24 @@
+---
+description: React component and state conventions
+globs: **/*.{js,jsx}
+alwaysApply: false
+---
+
+# React
+
+Follow `tech/stack.md`.
+
+- Use function components. One component per file, default export.
+- Pass data in as props and events out as callbacks.
+- Keep shared state in the nearest parent. Derive other values while rendering.
+- Use controlled inputs. Update lists with `map` and `filter`.
+- Use a stable `id` as `key`.
+- Show and hide UI by rendering it. Do not look up DOM nodes to change the page.
+
+```jsx
+// ❌ BAD
+item.remove();
+
+// ✅ GOOD
+setTodos((currentTodos) => currentTodos.filter((todo) => todo.id !== todoId));
+```

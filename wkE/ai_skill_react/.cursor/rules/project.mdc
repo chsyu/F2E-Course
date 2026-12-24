@@ -1,0 +1,12 @@
+---
+description: Project entry rules for this React starter
+alwaysApply: true
+---
+
+# Project
+
+- Follow `AGENTS.md`, then `tech/stack.md`.
+- When designing or restyling pages, also follow `rules/frontend-design.md`.
+- Keep this a student React template: Vite, React, Tailwind CSS v4, JavaScript.
+- Do not add TypeScript, React Router, or extra UI libraries unless asked.
+- Page copy stays in Traditional Chinese unless the brief asks otherwise.

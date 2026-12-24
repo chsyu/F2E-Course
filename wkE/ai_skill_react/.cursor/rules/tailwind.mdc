@@ -1,0 +1,26 @@
+---
+description: Tailwind CSS v4 className conventions for React
+globs: **/*.{css,jsx}
+alwaysApply: false
+---
+
+# Tailwind in React
+
+Follow `tech/stack.md`.
+
+- Style with the `className` prop. Tokens live in `src/index.css` under `@theme`.
+- Use token utilities: `bg-leaf`, `text-mist`, `border-line`. Do not repeat them as hex.
+- Write complete class strings. Do not build names with variables.
+- Order utilities as layout, spacing, typography, color, then interaction.
+- Start from the narrow layout. Add `min-[28rem]:` and `md:` for wider screens.
+- Keep document CSS in `src/index.css`. Do not add a stylesheet per component.
+
+```jsx
+// ❌ BAD
+<div className={`bg-${color}`} style={{ color: "#2f6a4a" }} />
+
+// ✅ GOOD
+<button className="rounded-full bg-leaf px-6 py-3 text-base text-white hover:bg-leaf-deep">
+  儲存今日紀錄
+</button>
+```
