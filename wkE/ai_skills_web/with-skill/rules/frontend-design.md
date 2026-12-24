@@ -1,71 +1,71 @@
 # frontend-design
 
-Design specification for the agent. This file applies to this project.
+給 agent 的設計規範。這份檔案適用於本專案。
 
-Reference: https://agenticskills.io/skills/frontend-design
+參考：https://agenticskills.io/skills/frontend-design
 
-## When to use
+## 何時使用
 
-- Building or restyling a web page, component, dashboard, or comparison sample
-- Designing or restyling pages in this folder
+- 製作或改版網頁、元件、儀表板或對照範例
+- 設計或改版本資料夾裡的頁面
 
-Do not start from a vague request such as "make a modern professional page" without identifying the product.
+需求若只寫「做一個現代、專業的頁面」，先確認產品是什麼，再開始設計。
 
-## Confirm before designing
+## 設計前先確認
 
-Identify:
+確認：
 
-1. What the product is
-2. Who the user is
-3. The one job of this page
-4. Which data must appear
+1. 產品是什麼
+2. 使用者是誰
+3. 這個頁面唯一要完成的工作
+4. 哪些資料必須出現
 
-If the brief omits these, propose concrete assumptions and confirm them before designing.
+需求若沒寫這些，先提出具體假設，確認後再設計。
 
-## Plan before code
+## 先規劃再寫程式
 
-The first response is a design plan only. Do not write HTML yet.
+第一次回覆只提出設計規劃。這一步先不要寫 HTML。
 
-- Color: 4 to 6 named hex values
-- Type: typefaces and the roles of headings and body
-- Layout: section order, alignment, primary action placement
-- Principles: decoration this page will remove
+- 色彩：4 到 6 個具名色碼
+- 字體：字型，以及標題與內文的角色
+- 版面：區塊順序、對齊、主要操作的位置
+- 原則：這個頁面會拿掉哪些裝飾
 
-Review the plan against the brief. If the plan could fit any product, rewrite it.
+用需求檢查規劃。若這份規劃套到任何產品都成立，就重寫。
 
-## Visual constraints
+## 視覺限制
 
-- Primary color: natural green, with low-saturation neutrals
-- Minimal layout; whitespace separates sections
-- Sans-serif throughout; hierarchy comes from size and weight
-- Body text no smaller than 16px
-- Sections have clear margin and padding
-- One primary action only
-- Implementation: follow `tech/stack.md`
+- 主色：自然綠，搭配低飽和中性色
+- 版面保持精簡；用留白區隔區塊
+- 全站使用無襯線字體；層級靠字級與字重
+- 內文字級不小於 16px
+- 區塊要有清楚的外距與內距
+- 只保留一個主要操作
+- 實作：遵守 `tech/stack.md`
 
-## Design principles
+## 設計原則
 
-- Make the page's job understandable before adding decoration
-- Color must express hierarchy; do not mix several accent colors
-- Borders, badges, and numbering appear only when they carry information
-- Copy is written from the user's side; buttons say what will happen
-- Spend boldness in one place; keep the rest quiet
+- 先讓頁面要完成的工作清楚，再加裝飾
+- 色彩必須表達層級；不要混用多種強調色
+- 邊框、徽章與編號只在承載資訊時出現
+- 文案從使用者的角度寫；按鈕寫出按下後會發生什麼
+- 把大膽放在一個地方；其餘保持安靜
 
-## Avoid
+## 避免
 
-- Purple-blue gradient heroes
-- Dark backgrounds with neon accents
-- Identical rounded cards for every block
-- Undersized type and cramped spacing
-- Serif headings added only for "design feel"
-- Extra buttons, badges, and status pills
-- Generic product voice such as "welcome back" or "all-in-one hub"
+- 紫藍漸層主視覺
+- 深色背景搭配霓虹強調色
+- 每個區塊都用同一種圓角卡片
+- 字級過小、間距過擠
+- 只為了「設計感」加上襯線標題
+- 多餘的按鈕、徽章與狀態標籤
+- 通用產品語氣，例如「歡迎回來」或「一站式中心」
 
-## Self-check after building
+## 完成後自我檢查
 
-1. Are the product and primary action obvious?
-2. Is there only one accent color family?
-3. Is body text at least 16px?
-4. Do sections have clear padding?
-5. Are there unnecessary decorations, badges, or extra buttons?
-6. Would removing this skill turn the page back into a generic AI dashboard?
+1. 產品與主要操作是否一眼就能看出？
+2. 是否只有一個強調色系？
+3. 內文是否至少 16px？
+4. 區塊是否有清楚的內距？
+5. 是否有不必要的裝飾、徽章或多餘按鈕？
+6. 拿掉這份規範後，頁面是否會變回通用的 AI 儀表板？

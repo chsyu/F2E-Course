@@ -1,0 +1,20 @@
+---
+description: 規定 Figma MCP 是唯一 UI 來源；不要把設計 token 寫死在規則檔
+alwaysApply: true
+---
+
+# Figma MCP
+
+- Figma 是唯一視覺來源。改 UI 之前，先透過 MCP 讀取設計稿。
+- 使用 `get_design_context` 與截圖。檔案有 Variables 時，再使用 `get_variable_defs`。
+- 不要把顏色、字級或間距抄進規則檔。
+- `css/styles.css` 可以有 CSS token，但設計變更時，數值必須重新從 Figma 讀取。
+- 截圖只用來對稿，不當頁面內容。
+
+```css
+/* ❌ 錯誤：把規則檔裡的舊色碼當成設計來源 */
+.hero { background: #b3b3b3; }
+
+/* ✅ 正確：先從 Figma 讀到英雄區背景，再寫進 CSS */
+.hero { background: var(--hero-bg); }
+```

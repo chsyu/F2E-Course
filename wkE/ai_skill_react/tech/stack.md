@@ -1,34 +1,34 @@
-# Frontend technical specification
+# 前端技術規範
 
-This file is the technical specification for this project. It is not a visual design skill.
+這份檔案是本專案的技術規範。它不是視覺設計 skill。
 
-Design rules live in `rules/frontend-design.md`.
+設計規則寫在 `rules/frontend-design.md`。
 
-## Stack
+## 技術棧
 
-- UI: React 19, function components, JSX
-- Build: Vite
-- Style: Tailwind CSS v4, loaded by `@tailwindcss/vite`
-- Language: JavaScript (`.js` / `.jsx`). Do not add TypeScript unless asked
-- Do not add React Router, a global store, a component library, or a class-name package unless asked
+- UI：React 19、函式元件、JSX
+- 建置：Vite
+- 樣式：Tailwind CSS v4，由 `@tailwindcss/vite` 載入
+- 語言：JavaScript（`.js` / `.jsx`）。除非被要求，否則不要加入 TypeScript
+- 除非被要求，否則不要加入 React Router、全域 store、元件庫或 class-name 套件
 
-Describe the page as components and state. Do not read or update the DOM to render UI.
+用元件與狀態描述頁面。渲染 UI 時，不要讀取或更新 DOM。
 
 ## React
 
-- One component per file. Default-export it. Name the file the same as the component.
-- Pass data in through props. Pass events out through callback props, such as `onToggleRecord` and `onMarkDone`.
-- Keep shared state in the nearest parent that both reads and writes it.
-- Use `useState` for values that change. Compute every other value while rendering.
-- Do not copy props into state.
-- Do not mutate state. Replace arrays with `map` and `filter`.
-- Render a list with a stable `id` as `key`. Do not use the array index when items can be added or removed.
-- Use controlled inputs: `value` and `onChange`.
-- Bind events with React props: `onClick`, `onSubmit`, `onChange`.
-- Call hooks only at the top level of a function component.
-- Show and hide UI by rendering it: `{isOpen ? <RecordPanel /> : null}`.
-- Use `useRef` only when a component must touch a real node, such as focusing a field. Do not use a ref to read a form value or remove a node.
-- Mount the app once in `src/main.jsx`. Components do not look up elements.
+- 一個檔案一個元件。使用 default export。檔名與元件名稱相同。
+- 資料以 props 傳入。事件以 callback props 傳出，例如 `onToggleRecord` 與 `onMarkDone`。
+- 共享狀態放在同時會讀取與寫入它的最近父層。
+- 會變動的值使用 `useState`。其他值都在渲染時計算。
+- 不要把 props 複製進 state。
+- 不要直接改動 state。陣列用 `map` 與 `filter` 產生新值。
+- 清單用穩定的 `id` 當作 `key`。項目可能被新增或刪除時，不要用陣列索引。
+- 輸入框使用受控元件：`value` 與 `onChange`。
+- 事件用 React props 綁定：`onClick`、`onSubmit`、`onChange`。
+- hooks 只在函式元件的最上層呼叫。
+- 顯示與隱藏 UI 靠渲染：`{isOpen ? <RecordPanel /> : null}`。
+- 只有元件必須碰到真實節點時才用 `useRef`，例如聚焦某個欄位。不要用 ref 讀取表單值或移除節點。
+- 應用程式只在 `src/main.jsx` 掛載一次。元件不要去查找元素。
 
 ```jsx
 createRoot(document.getElementById("root")).render(
@@ -42,46 +42,46 @@ function handleMarkDone(todoId) {
 }
 ```
 
-## Tailwind CSS in React
+## React 裡的 Tailwind CSS
 
-Style components with the `className` prop. Do not add CSS Modules, styled-components, or a stylesheet for each component.
+元件用 `className` prop 設定樣式。不要加入 CSS Modules、styled-components，或為每個元件另開樣式表。
 
-- Put design tokens in `src/index.css` inside `@theme`. Use the utilities those tokens create: `bg-leaf`, `text-mist`, `border-line`.
-- Do not repeat a token as an arbitrary value: `bg-leaf`, not `bg-[#2f6a4a]`.
-- Write every class as a complete string. Tailwind cannot see a name built at runtime: `bg-leaf`, not `` bg-${color} ``.
-- Keep conditional classes in the component. Join complete strings. Do not install a class-name package unless asked.
+- 設計 token 寫在 `src/index.css` 的 `@theme` 裡。使用這些 token 產生的 utility：`bg-leaf`、`text-mist`、`border-line`。
+- 不要把 token 再寫成任意值：用 `bg-leaf`，不要用 `bg-[#2f6a4a]`。
+- 每個 class 都寫成完整字串。Tailwind 看不到執行時才組出來的名稱：用 `bg-leaf`，不要用 `` bg-${color} ``。
+- 條件 class 留在元件裡。把完整字串接起來。除非被要求，否則不要安裝 class-name 套件。
 
 ```jsx
 const buttonClass = isOpen ? "bg-leaf text-white" : "bg-paper text-moss";
 ```
 
-- Order utilities so a class is easy to scan: layout, spacing, typography, color, interaction.
-- Write the narrow layout first. Add wider screens with prefixes such as `min-[28rem]:` and `md:`.
-- Use variant prefixes for interaction: `hover:`, `focus-visible:`, `disabled:`.
-- Body text uses `text-base` or a larger size.
-- Keep document-level CSS in `src/index.css`: the font, the focus ring, and reduced motion. Do not use `@apply` to hide utilities inside CSS.
-- Do not use the `style` prop for layout, color, or type that a utility can express.
-- When the same long `className` appears in several places, extract a component. Do not invent a second class system.
+- utility 的順序要方便掃讀：版面、間距、字體、色彩、互動。
+- 先寫窄螢幕版面。較寬螢幕再用 `min-[28rem]:`、`md:` 這類前綴加上。
+- 互動使用 variant 前綴：`hover:`、`focus-visible:`、`disabled:`。
+- 內文使用 `text-base` 或更大的字級。
+- 文件層級的 CSS 留在 `src/index.css`：字體、焦點外框、減少動態。不要用 `@apply` 把 utility 藏進 CSS。
+- 版面、色彩或字體若能用 utility 表達，就不要用 `style` prop。
+- 同一段很長的 `className` 出現在多處時，抽出成元件。不要另創第二套 class 系統。
 
-## JavaScript style
+## JavaScript 風格
 
-Source: https://google.github.io/styleguide/jsguide.html
+來源：https://google.github.io/styleguide/jsguide.html
 
-Use only the parts below. Do not import Closure, `goog.module`, or the rest of that guide unless asked.
+只採用下列部分。除非被要求，否則不要引入 Closure、`goog.module`，或該指南的其餘內容。
 
-- Save source files as UTF-8
-- Use `const` by default; use `let` only when the binding must change; never use `var`
-- Use camelCase for variables, functions, and props
-- Use PascalCase for components
-- End statements with semicolons
-- Use braces for all control structures
-- Write one statement per line
-- Prefer clear names over short names
+- 原始檔存成 UTF-8
+- 預設使用 `const`；只有綁定必須改變時才用 `let`；不要使用 `var`
+- 變數、函式與 props 使用 camelCase
+- 元件使用 PascalCase
+- 陳述式結尾加上分號
+- 所有控制結構都使用大括號
+- 一行只寫一個陳述式
+- 名稱要清楚，不要為了短而縮寫
 
-## File placement
+## 檔案位置
 
-- App entry: `src/main.jsx` and `src/App.jsx`
-- Components: `src/components/`
-- Page data: `src/data/`
-- Tailwind entry and tokens: `src/index.css`
-- Static files: `public/`
+- 應用程式入口：`src/main.jsx` 與 `src/App.jsx`
+- 元件：`src/components/`
+- 頁面資料：`src/data/`
+- Tailwind 入口與 token：`src/index.css`
+- 靜態檔案：`public/`

@@ -1,88 +1,88 @@
 # frontend-design
 
-Design specification for this React project.
+本 React 專案的設計規範。
 
-Reference: https://agenticskills.io/skills/frontend-design
+參考：https://agenticskills.io/skills/frontend-design
 
-Technical rules, including Tailwind in React, live in `tech/stack.md`.
+技術規則（包含 React 裡的 Tailwind）寫在 `tech/stack.md`。
 
-## When to use
+## 何時使用
 
-- Building or restyling a page, component, or dashboard in this project
+- 在本專案裡製作或改版頁面、元件或儀表板
 
-Do not start from a vague request such as "make a modern professional page" without identifying the product.
+需求若只寫「做一個現代、專業的頁面」，先確認產品是什麼，再開始設計。
 
-## Confirm before designing
+## 設計前先確認
 
-Identify:
+確認：
 
-1. What the product is
-2. Who the user is
-3. The one job of this page
-4. Which data must appear
+1. 產品是什麼
+2. 使用者是誰
+3. 這個頁面唯一要完成的工作
+4. 哪些資料必須出現
 
-If the brief omits these, propose concrete assumptions and confirm them before designing.
+需求若沒寫這些，先提出具體假設，確認後再設計。
 
-## Plan before code
+## 先規劃再寫程式
 
-The first response is a design plan only. Do not write components yet.
+第一次回覆只提出設計規劃。這一步先不要寫元件。
 
-- Color: 4 to 6 named hex values, each mapped to an `@theme` token name
-- Type: one sans-serif family, and the size and weight for heading, body, and meta text
-- Layout: section order, which section becomes its own component, and where the primary action sits
-- State: what the user can change, and which parent component owns that state
-- Principles: decoration this page will remove
+- 色彩：4 到 6 個具名色碼，每個對應一個 `@theme` token 名稱
+- 字體：一種無襯線字體，並寫出標題、內文、輔助文字的字級與字重
+- 版面：區塊順序、哪個區塊會成為獨立元件、主要操作放在哪裡
+- 狀態：使用者能改什麼，以及由哪個父層元件持有該狀態
+- 原則：這個頁面會拿掉哪些裝飾
 
-Review the plan against the brief. If the plan could fit any product, rewrite it.
+用需求檢查規劃。若這份規劃套到任何產品都成立，就重寫。
 
-## Visual constraints
+## 視覺限制
 
-- Primary color: natural green, with low-saturation neutrals
-- Minimal layout; whitespace separates sections
-- Sans-serif throughout; hierarchy comes from size and weight
-- Body text no smaller than 16px
-- Sections have clear margin and padding
-- One primary action only
+- 主色：自然綠，搭配低飽和中性色
+- 版面保持精簡；用留白區隔區塊
+- 全站使用無襯線字體；層級靠字級與字重
+- 內文字級不小於 16px
+- 區塊要有清楚的外距與內距
+- 只保留一個主要操作
 
-## Build the plan as React
+## 依規劃做成 React
 
-- One visual section is one component in `src/components/`.
-- Numbers, lists, and repeated copy live in `src/data/` and arrive as props.
-- The primary action is one `<button type="button">`. Its handler is a callback prop.
-- A form is controlled. Validation text is state rendered next to the form.
-- Show a panel by rendering its component. Do not hide markup by toggling a DOM attribute from outside React.
-- Put color, type, spacing, and layout in `className`, using the tokens named in the plan.
-- A section is a `<section>` with padding. Do not wrap every block in the same rounded card.
-- Repeat a row by mapping data. Do not copy the same JSX once per item.
-- A repeated visual pattern becomes a component, not a new CSS class.
+- 一個視覺區塊對應 `src/components/` 裡的一個元件。
+- 數字、清單與重複文案放在 `src/data/`，再以 props 傳入。
+- 主要操作是一個 `<button type="button">`。它的處理函式是 callback prop。
+- 表單使用受控元件。驗證文字是狀態，顯示在表單旁邊。
+- 要顯示面板時，直接渲染該元件。不要從 React 外面切換 DOM 屬性來隱藏標記。
+- 色彩、字體、間距與版面寫在 `className`，並使用規劃裡命名的 token。
+- 區塊是帶內距的 `<section>`。不要把每個區塊都包成同一種圓角卡片。
+- 重複列用資料 `map` 產生。不要為每一筆資料複製同一段 JSX。
+- 重複出現的視覺樣式做成元件，不要再新增一組 CSS class。
 
-## Design principles
+## 設計原則
 
-- Make the page's job understandable before adding decoration
-- Color must express hierarchy; do not mix several accent colors
-- Borders, badges, and numbering appear only when they carry information
-- Copy is written from the user's side; buttons say what will happen
-- Spend boldness in one place; keep the rest quiet
+- 先讓頁面要完成的工作清楚，再加裝飾
+- 色彩必須表達層級；不要混用多種強調色
+- 邊框、徽章與編號只在承載資訊時出現
+- 文案從使用者的角度寫；按鈕寫出按下後會發生什麼
+- 把大膽放在一個地方；其餘保持安靜
 
-## Avoid
+## 避免
 
-- Purple-blue gradient heroes
-- Dark backgrounds with neon accents
-- Identical rounded cards for every block
-- Undersized type and cramped spacing
-- Serif headings added only for "design feel"
-- Extra buttons, badges, and status pills
-- Generic product voice such as "welcome back" or "all-in-one hub"
-- Raw hex values or the `style` prop where a token utility exists
-- A component-library look: default shadows, cards, and pill badges
+- 紫藍漸層主視覺
+- 深色背景搭配霓虹強調色
+- 每個區塊都用同一種圓角卡片
+- 字級過小、間距過擠
+- 只為了「設計感」加上襯線標題
+- 多餘的按鈕、徽章與狀態標籤
+- 通用產品語氣，例如「歡迎回來」或「一站式中心」
+- 已有 token utility 時仍寫原始色碼或使用 `style` prop
+- 元件庫外觀：預設陰影、卡片與膠囊徽章
 
-## Self-check after building
+## 完成後自我檢查
 
-1. Are the product and primary action obvious?
-2. Is there only one accent color family?
-3. Is body text at least 16px?
-4. Do sections have clear padding?
-5. Are there unnecessary decorations, badges, or extra buttons?
-6. Would removing this skill turn the page back into a generic AI dashboard?
-7. Does each section have its own component, with changing data passed in as props?
-8. Do colors in JSX use token utilities such as `bg-leaf`, rather than raw hex?
+1. 產品與主要操作是否一眼就能看出？
+2. 是否只有一個強調色系？
+3. 內文是否至少 16px？
+4. 區塊是否有清楚的內距？
+5. 是否有不必要的裝飾、徽章或多餘按鈕？
+6. 拿掉這份規範後，頁面是否會變回通用的 AI 儀表板？
+7. 每個區塊是否有自己的元件，且會變動的資料都以 props 傳入？
+8. JSX 裡的顏色是否使用 `bg-leaf` 這類 token utility，而不是原始色碼？

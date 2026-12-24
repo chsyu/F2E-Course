@@ -1,0 +1,19 @@
+---
+description: 每次工作都先指向 AGENTS.md、tech/stack.md 與 rules/figma-design.md
+alwaysApply: true
+---
+
+# 專案
+
+- 先遵守 `AGENTS.md`。
+- 閱讀 `tech/stack.md`，了解技術棧與 Figma MCP 用法。
+- 改 UI 時，也要遵守 `rules/figma-design.md`。
+- 用 Cursor 打開這個資料夾，確保讀到的是這些檔案。
+
+```md
+<!-- ❌ 錯誤：只改 CSS，不讀規範與設計稿 -->
+把首頁改得更現代。
+
+<!-- ✅ 正確：先讀入口與設計流程，再依 Figma 修改 -->
+遵守 AGENTS.md、tech/stack.md 與 rules/figma-design.md，再對齊 Figma 的 Home 畫面。
+```

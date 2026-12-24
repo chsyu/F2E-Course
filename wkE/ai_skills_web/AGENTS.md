@@ -1,14 +1,14 @@
-# Agent instructions
+# Agent 指示
 
-This root folder is the comparison website and teaching notes.
+這個根目錄是對照網站與教學說明。
 
-## Technical specification
+## 技術規範
 
-Read and follow `with-skill/tech/stack.md` when editing pages or scripts on the comparison website.
+編輯對照網站的頁面或腳本時，閱讀並遵守 `with-skill/tech/stack.md`。
 
-## Folder roles
+## 資料夾分工
 
-- Do not apply frontend-design rules in this root folder.
-- The no-skill exercise lives in `no-skill/`. That folder has technical rules only.
-- The complete starter lives in `with-skill/`. That folder has both technical rules and design rules, and can be copied as a new project.
-- `teaching/` is classroom material for people, not a design specification.
+- 這個根目錄不要套用 frontend-design 規則。
+- 無 skill 練習放在 `no-skill/`。那個資料夾只有技術規範。
+- 完整起始專案放在 `with-skill/`。那個資料夾同時有技術規範與設計規範，可以複製成新專案。
+- `teaching/` 是給人看的課堂資料，不是設計規範。

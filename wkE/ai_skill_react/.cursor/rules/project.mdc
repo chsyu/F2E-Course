@@ -1,12 +1,12 @@
 ---
-description: Project entry rules for this React starter
+description: 本 React 起始專案的入口規則
 alwaysApply: true
 ---
 
-# Project
+# 專案
 
-- Follow `AGENTS.md`, then `tech/stack.md`.
-- When designing or restyling pages, also follow `rules/frontend-design.md`.
-- Keep this a student React template: Vite, React, Tailwind CSS v4, JavaScript.
-- Do not add TypeScript, React Router, or extra UI libraries unless asked.
-- Page copy stays in Traditional Chinese unless the brief asks otherwise.
+- 先遵守 `AGENTS.md`，再遵守 `tech/stack.md`。
+- 設計或改版頁面時，也要遵守 `rules/frontend-design.md`。
+- 維持學生用的 React 範本：Vite、React、Tailwind CSS v4、JavaScript。
+- 除非被要求，否則不要加入 TypeScript、React Router 或額外的 UI 函式庫。
+- 除非需求另有說明，頁面文案維持繁體中文。

@@ -1,8 +1,8 @@
 ---
 name: frontend-design
-description: Applies this project's frontend-design specification for distinctive, intentional UI. Use when designing or restyling React pages in this project.
+description: 套用本專案的 frontend-design 規範，做出有辨識度、有意圖的介面。設計或改版本專案的 React 頁面時使用。
 ---
 
 # frontend-design
 
-Read and follow `rules/frontend-design.md` in full.
+完整閱讀並遵守 `rules/frontend-design.md`。

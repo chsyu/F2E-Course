@@ -1,37 +1,37 @@
-# Frontend technical specification
+# 前端技術規範
 
-This file is the technical specification for this project. It is not a visual design skill.
+這份檔案是本專案的技術規範。它不是視覺設計 skill。
 
-This folder has no frontend-design skill.
+這個資料夾沒有 frontend-design skill。
 
-## Stack
+## 技術棧
 
-- Markup: HTML
-- Style: Tailwind CSS v4
-- Behavior: vanilla JavaScript
-- Do not use jQuery, or other DOM libraries that wrap the browser API
-- Select elements with `document.querySelector` and `document.querySelectorAll`
-- Do not use `document.getElementById`, `document.getElementsByClassName`, `document.getElementsByName`, or `document.getElementsByTagName`
-- Use `querySelector` in place of `getElementById` and those older selectors
-- Bind events with `addEventListener`
-- Keep CSS tokens in the page or in `css/base.css`; do not invent a second styling system
+- 標記：HTML
+- 樣式：Tailwind CSS v4
+- 行為：原生 JavaScript
+- 不要使用 jQuery，或其他包住瀏覽器 API 的 DOM 函式庫
+- 用 `document.querySelector` 與 `document.querySelectorAll` 選取元素
+- 不要使用 `document.getElementById`、`document.getElementsByClassName`、`document.getElementsByName` 或 `document.getElementsByTagName`
+- 用 `querySelector` 取代 `getElementById` 與那些較舊的選取方法
+- 用 `addEventListener` 綁定事件
+- CSS token 放在頁面裡或 `css/base.css`；不要另創第二套樣式系統
 
-## Selected rules from the Google JavaScript Style Guide
+## 從 Google JavaScript Style Guide 選用的規則
 
-Source: https://google.github.io/styleguide/jsguide.html
+來源：https://google.github.io/styleguide/jsguide.html
 
-Use only the parts below. Do not import Closure, `goog.module`, or the rest of that guide unless asked.
+只採用下列部分。除非被要求，否則不要引入 Closure、`goog.module`，或該指南的其餘內容。
 
-- Save source files as UTF-8
-- Use `const` by default; use `let` only when the binding must change; never use `var`
-- Use camelCase for variables and functions
-- End statements with semicolons
-- Use braces for all control structures
-- Write one statement per line
-- Prefer clear names over short names
-- Check for missing DOM nodes before using them
+- 原始檔存成 UTF-8
+- 預設使用 `const`；只有綁定必須改變時才用 `let`；不要使用 `var`
+- 變數與函式使用 camelCase
+- 陳述式結尾加上分號
+- 所有控制結構都使用大括號
+- 一行只寫一個陳述式
+- 名稱要清楚，不要為了短而縮寫
+- 使用 DOM 節點前，先檢查它是否存在
 
-## File placement
+## 檔案位置
 
-- Page scripts stay in `js/`
-- Shared page CSS stays in `css/`
+- 頁面腳本放在 `js/`
+- 共用頁面 CSS 放在 `css/`

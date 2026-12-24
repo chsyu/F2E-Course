@@ -1,24 +1,24 @@
 ---
-description: React component and state conventions
+description: React 元件與狀態慣例
 globs: **/*.{js,jsx}
 alwaysApply: false
 ---
 
 # React
 
-Follow `tech/stack.md`.
+遵守 `tech/stack.md`。
 
-- Use function components. One component per file, default export.
-- Pass data in as props and events out as callbacks.
-- Keep shared state in the nearest parent. Derive other values while rendering.
-- Use controlled inputs. Update lists with `map` and `filter`.
-- Use a stable `id` as `key`.
-- Show and hide UI by rendering it. Do not look up DOM nodes to change the page.
+- 使用函式元件。一個檔案一個元件，並使用 default export。
+- 資料以 props 傳入，事件以 callback 傳出。
+- 共享狀態放在最近的父層。其他值在渲染時計算。
+- 輸入框使用受控元件。清單用 `map` 與 `filter` 更新。
+- 用穩定的 `id` 當作 `key`。
+- 顯示與隱藏 UI 靠渲染。不要查找 DOM 節點來改頁面。
 
 ```jsx
-// ❌ BAD
+// ❌ 錯誤
 item.remove();
 
-// ✅ GOOD
+// ✅ 正確
 setTodos((currentTodos) => currentTodos.filter((todo) => todo.id !== todoId));
 ```

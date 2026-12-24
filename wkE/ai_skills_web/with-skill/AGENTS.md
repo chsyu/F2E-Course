@@ -1,13 +1,13 @@
-# Agent instructions
+# Agent 指示
 
-This folder is a complete frontend starter: technical rules and design rules both live here.
+這個資料夾是完整的前端起始專案：技術規範與設計規範都放在這裡。
 
-Copy this folder when starting a new page project. Open the copied folder as the Cursor workspace.
+開始新的頁面專案時，複製這個資料夾。把複製後的資料夾當作 Cursor 工作區打開。
 
-## Technical specification
+## 技術規範
 
-Read and follow `tech/stack.md`.
+閱讀並遵守 `tech/stack.md`。
 
-## Design specification
+## 設計規範
 
-When designing or restyling pages, read `.cursor/skills/frontend-design/SKILL.md` and follow `rules/frontend-design.md`.
+設計或改版頁面時，閱讀 `.cursor/skills/frontend-design/SKILL.md`，並遵守 `rules/frontend-design.md`。

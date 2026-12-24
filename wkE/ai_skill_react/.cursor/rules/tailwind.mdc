@@ -1,25 +1,25 @@
 ---
-description: Tailwind CSS v4 className conventions for React
+description: React 裡的 Tailwind CSS v4 className 慣例
 globs: **/*.{css,jsx}
 alwaysApply: false
 ---
 
-# Tailwind in React
+# React 裡的 Tailwind
 
-Follow `tech/stack.md`.
+遵守 `tech/stack.md`。
 
-- Style with the `className` prop. Tokens live in `src/index.css` under `@theme`.
-- Use token utilities: `bg-leaf`, `text-mist`, `border-line`. Do not repeat them as hex.
-- Write complete class strings. Do not build names with variables.
-- Order utilities as layout, spacing, typography, color, then interaction.
-- Start from the narrow layout. Add `min-[28rem]:` and `md:` for wider screens.
-- Keep document CSS in `src/index.css`. Do not add a stylesheet per component.
+- 用 `className` prop 設定樣式。token 寫在 `src/index.css` 的 `@theme` 裡。
+- 使用 token utility：`bg-leaf`、`text-mist`、`border-line`。不要再把它們寫成色碼。
+- class 寫成完整字串。不要用變數組出名稱。
+- utility 順序為：版面、間距、字體、色彩，最後是互動。
+- 從窄螢幕版面開始。較寬螢幕再加上 `min-[28rem]:` 與 `md:`。
+- 文件層級的 CSS 留在 `src/index.css`。不要為每個元件另開樣式表。
 
 ```jsx
-// ❌ BAD
+// ❌ 錯誤
 <div className={`bg-${color}`} style={{ color: "#2f6a4a" }} />
 
-// ✅ GOOD
+// ✅ 正確
 <button className="rounded-full bg-leaf px-6 py-3 text-base text-white hover:bg-leaf-deep">
   儲存今日紀錄
 </button>

@@ -1,11 +1,11 @@
 ---
-description: Point UI work at the project's frontend-design specification
+description: 把 UI 工作導向本專案的 frontend-design 規範
 globs: **/*.{jsx,css,html}
 alwaysApply: false
 ---
 
-# Design
+# 設計
 
-- Read `rules/frontend-design.md` before designing or restyling a page.
-- Keep one primary action, natural green, sans-serif type, and quiet sections.
-- Do not add extra badges, gradient heroes, or identical rounded cards.
+- 設計或改版頁面之前，先閱讀 `rules/frontend-design.md`。
+- 只保留一個主要操作、自然綠、無襯線字體，以及安靜的區塊。
+- 不要加入多餘徽章、漸層主視覺，或同一種圓角卡片。
