@@ -21,6 +21,8 @@
 1. `tech/stack.md`：技術棧與 Figma MCP 用法
 2. `rules/figma-design.md`：設計來源、對稿流程、token 原則
 
+Cursor 會套用 `.cursor/rules/`。Antigravity 會套用 `.agents/rules/`。
+
 ## 專案結構
 
 - `index.html`：Home

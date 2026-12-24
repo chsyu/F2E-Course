@@ -44,6 +44,8 @@ npm run lint
 | `AGENTS.md` | AI 入口 |
 | `.cursor/rules/` | Cursor 會自動套用的規則 |
 | `.cursor/skills/frontend-design/` | Cursor 的設計 skill |
+| `.agents/rules/` | Antigravity 會自動套用的規則，必須有 YAML frontmatter |
+| `.agents/skills/frontend-design/` | Antigravity 的設計 skill |
 
 `rules/` 與 `tech/` 的 markdown 要靠 `AGENTS.md` 指向後才會被讀取。
 
@@ -58,7 +60,7 @@ npm run lint
 
 ## 用 Antigravity 開發
 
-Antigravity 會讀 `AGENTS.md`，但不會自動發現 `.cursor/skills/`。這個 template 已把同一份 skill 放到 `.agents/skills/frontend-design/SKILL.md`。用 Antigravity 時，打開這個資料夾即可。
+Antigravity 會讀 `AGENTS.md`、`.agents/rules/` 與 `.agents/skills/`，但不會自動發現 `.cursor/rules/` 或 `.cursor/skills/`。`.agents/rules/` 內的 `.md` 必須有 YAML frontmatter 與合法的 `trigger`，否則會被靜默忽略。這個 template 已放好對應檔案。用 Antigravity 時，打開這個資料夾即可。
 
 ## 規範放在哪裡
 

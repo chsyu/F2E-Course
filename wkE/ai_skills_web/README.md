@@ -54,14 +54,13 @@ python3 -m http.server 8765
 
 ## 用 Antigravity 開發
 
-Antigravity 會自動讀取工作區根目錄的 `AGENTS.md`，也會尋找 `.agents/skills/`。它不會把 `.cursor/skills/` 當成 skill 目錄。
+Antigravity 會自動讀取工作區根目錄的 `AGENTS.md`，也會尋找 `.agents/rules/` 與 `.agents/skills/`。它不會把 `.cursor/skills/` 當成 skill 目錄。`.agents/rules/` 內的 `.md` 必須有 YAML frontmatter 與合法的 `trigger`，否則會被靜默忽略。
 
 若要用 Antigravity 開發完整規範專案：
 
 1. 複製 `with-skill/` 成新資料夾。
-2. 確認新資料夾根目錄有 `AGENTS.md`、`tech/`、`rules/`。
-3. 把 skill 放到 `.agents/skills/frontend-design/SKILL.md`。可從 `with-skill/.cursor/skills/frontend-design/SKILL.md` 複製。
-4. 用 Antigravity 打開這個新資料夾，不要打開上層根目錄。
+2. 確認新資料夾根目錄有 `AGENTS.md`、`tech/`、`rules/`、`.agents/rules/`、`.agents/skills/`。
+3. 用 Antigravity 打開這個新資料夾，不要打開上層根目錄。
 
 Antigravity 不會往下搜尋子資料夾。打開整個 `ai_skills_web` 時，它不會自動讀 `with-skill/AGENTS.md`。
 

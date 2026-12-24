@@ -7,8 +7,10 @@
 ## 技術規範
 
 閱讀並遵守 `tech/stack.md`。
-React 慣例寫在 `.cursor/rules/`。
+Cursor 會套用 `.cursor/rules/`。Antigravity 會套用 `.agents/rules/`。
 
 ## 設計規範
 
-設計或改版頁面時，閱讀 `.cursor/skills/frontend-design/SKILL.md`，並遵守 `rules/frontend-design.md`。
+設計或改版頁面時，遵守 `rules/frontend-design.md`。
+Cursor 閱讀 `.cursor/skills/frontend-design/SKILL.md`。
+Antigravity 閱讀 `.agents/skills/frontend-design/SKILL.md`。
