@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>晨間日常紀錄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Noto Sans TC", ui-sans-serif, system-ui, sans-serif;
+      --color-canvas: #e7eee5;
+      --color-paper: #f6f9f5;
+      --color-wash: #d9e6d6;
+      --color-moss: #1b2e24;
+      --color-mist: #5a6b60;
+      --color-leaf: #2f6a4a;
+      --color-leaf-deep: #244f38;
+      --color-line: #d0d9ce;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-canvas font-sans text-base text-moss antialiased">
+  <div data-sample-bar hidden class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-b border-line bg-paper px-6 py-3 text-base text-mist">
+    <span>課堂樣本：套用 frontend-design 後的結果</span>
+    <a href="../compare.html" class="text-leaf hover:text-leaf-deep">回到對照</a>
+  </div>
+
+  <main class="mx-auto max-w-3xl space-y-10 px-6 py-12 md:px-10 md:py-16">
+    <header class="flex flex-col gap-6 min-[28rem]:flex-row min-[28rem]:items-end min-[28rem]:justify-between">
+      <div class="space-y-3">
+        <p class="text-base text-mist">本週，12 月 21 日至 24 日</p>
+        <h1 class="text-4xl font-medium tracking-tight">晨間日常紀錄</h1>
+        <p class="max-w-xl text-base leading-8 text-mist">這週把閱讀、太極、慢跑和筆記記在同一頁。先看本週狀態，再補上今天的內容。</p>
+      </div>
+      <button type="button" data-record-open aria-expanded="false" aria-controls="record-panel" class="self-start whitespace-nowrap rounded-full bg-leaf px-6 py-3 text-base font-medium text-white transition-colors hover:bg-leaf-deep min-[28rem]:self-auto">
+        新增今日紀錄
+      </button>
+    </header>
+
+    <section id="record-panel" data-record-panel hidden class="bg-paper px-6 py-7 md:px-8 md:py-8">
+      <h2 class="text-2xl font-medium">今日紀錄</h2>
+      <form data-record-form class="mt-5 space-y-5">
+        <label class="block space-y-2">
+          <span class="text-base text-mist">今天完成了什麼</span>
+          <textarea name="note" rows="4" class="w-full border border-line bg-canvas px-4 py-3 text-base text-moss"></textarea>
+        </label>
+        <div class="flex flex-wrap gap-3">
+          <button type="submit" class="rounded-full bg-leaf px-6 py-3 text-base font-medium text-white hover:bg-leaf-deep">儲存今日紀錄</button>
+        </div>
+        <p data-record-status class="text-base text-mist" role="status"></p>
+      </form>
+    </section>
+
+    <section aria-label="本週核心指標" class="bg-paper px-6 py-7 md:px-8 md:py-8">
+      <div class="grid grid-cols-1 gap-8 min-[28rem]:grid-cols-3 min-[28rem]:gap-6">
+        <div>
+          <p class="text-base text-mist">閱讀時數</p>
+          <p class="mt-3 whitespace-nowrap text-3xl font-medium tracking-tight">12.5 <span class="text-base font-normal text-mist">小時</span></p>
+          <p class="mt-2 text-base text-mist">共 4 次，最近一次讀《金剛經》第三章</p>
+        </div>
+        <div>
+          <p class="text-base text-mist">太極平均心率</p>
+          <p class="mt-3 whitespace-nowrap text-3xl font-medium tracking-tight">98 <span class="text-base font-normal text-mist">bpm</span></p>
+          <p class="mt-2 text-base text-mist">本週練習 4 次，最近一次 42 分鐘</p>
+        </div>
+        <div>
+          <p class="text-base text-mist">慢跑距離</p>
+          <p class="mt-3 whitespace-nowrap text-3xl font-medium tracking-tight">18.2 <span class="text-base font-normal text-mist">公里</span></p>
+          <p class="mt-2 text-base text-mist">本週跑 4 次，最近一次 6.2 公里</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-paper px-6 py-7 md:px-8 md:py-8">
+      <h2 class="text-2xl font-medium">其他本週數字</h2>
+      <dl class="mt-5 grid grid-cols-1 gap-6 min-[28rem]:grid-cols-3">
+        <div>
+          <dt class="text-base text-mist">平均睡眠</dt>
+          <dd class="mt-2 text-2xl font-medium">6.8 小時</dd>
+        </div>
+        <div>
+          <dt class="text-base text-mist">平均飲水</dt>
+          <dd class="mt-2 text-2xl font-medium">1.6 公升</dd>
+        </div>
+        <div>
+          <dt class="text-base text-mist">筆記</dt>
+          <dd class="mt-2 text-2xl font-medium">7 篇</dd>
+        </div>
+      </dl>
+      <p class="mt-5 text-base leading-8 text-mist">7 篇筆記裡有 3 篇是課程紀錄，其餘是閱讀摘錄。</p>
+    </section>
+
+    <section class="bg-paper px-6 py-7 md:px-8 md:py-8">
+      <h2 class="text-2xl font-medium">本週紀事</h2>
+      <ol class="mt-5 divide-y divide-line">
+        <li class="py-5">
+          <p class="text-base text-mist">12 月 21 日</p>
+          <p class="mt-1 text-lg">晨跑 4.8 公里，晚上整理課程範例架構。</p>
+        </li>
+        <li class="py-5">
+          <p class="text-base text-mist">12 月 22 日</p>
+          <p class="mt-1 text-lg">太極 42 分鐘，平均心率 96 bpm。</p>
+        </li>
+        <li class="py-5">
+          <p class="text-base text-mist">12 月 23 日</p>
+          <p class="mt-1 text-lg">閱讀 3.5 小時，寫下《金剛經》第二章摘錄。</p>
+        </li>
+        <li class="py-5">
+          <p class="text-base text-mist">12 月 24 日</p>
+          <p class="mt-1 text-lg">晨跑 6.2 公里，準備第三章筆記。</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="bg-paper px-6 py-7 md:px-8 md:py-8">
+      <div class="flex items-baseline justify-between gap-4">
+        <h2 class="text-2xl font-medium">今日待辦</h2>
+        <span data-todo-count class="text-base text-mist">剩餘 2 項</span>
+      </div>
+
+      <ul data-todo-list class="mt-4 divide-y divide-line">
+        <li data-todo-item class="flex items-center justify-between gap-4 py-6">
+          <div class="space-y-2">
+            <p class="text-lg">整理《金剛經》第三章筆記</p>
+            <p class="text-base text-mist">預計 30 分鐘</p>
+          </div>
+          <button type="button" data-todo-done class="shrink-0 text-base text-leaf">標為完成</button>
+        </li>
+        <li data-todo-item class="flex items-center justify-between gap-4 py-6">
+          <div class="space-y-2">
+            <p class="text-lg">檢視前端課程範例程式</p>
+            <p class="text-base text-mist">預計 45 分鐘</p>
+          </div>
+          <button type="button" data-todo-done class="shrink-0 text-base text-leaf">標為完成</button>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="./js/site.js"></script>
+  <script src="./js/record.js"></script>
+</body>
+</html>

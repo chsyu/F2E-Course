@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>同一份日常紀錄，兩種生成結果</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Noto Sans TC", ui-sans-serif, system-ui, sans-serif;
+      --color-canvas: #e7eee5;
+      --color-paper: #f6f9f5;
+      --color-wash: #d9e6d6;
+      --color-moss: #1b2e24;
+      --color-mist: #5a6b60;
+      --color-leaf: #2f6a4a;
+      --color-leaf-deep: #244f38;
+      --color-line: #d0d9ce;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-base text-moss min-h-screen antialiased">
+  <header class="border-b border-line">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-5 md:px-8">
+      <a href="./index.html" class="text-xl font-medium tracking-tight">日常紀錄對照課</a>
+      <button
+        type="button"
+        class="rounded-full border border-line bg-paper px-4 py-2 text-base md:hidden"
+        data-menu-button
+        aria-expanded="false"
+        aria-controls="site-menu"
+      >
+        選單
+      </button>
+      <nav class="hidden items-center gap-8 text-base text-mist md:flex" aria-label="主要頁面">
+        <a data-nav-link href="./index.html" class="hover:text-moss">課程</a>
+        <a data-nav-link href="./compare.html" class="hover:text-moss">對照</a>
+        <a data-nav-link href="./principles.html" class="hover:text-moss">觀察重點</a>
+        <a data-nav-link href="./rules.html" class="hover:text-moss">規則</a>
+      </nav>
+    </div>
+    <nav id="site-menu" data-menu-panel class="hidden border-t border-line px-6 py-4 text-base md:hidden" aria-label="行動版頁面">
+      <div class="flex flex-col gap-4 text-mist">
+        <a data-nav-link href="./index.html">課程</a>
+        <a data-nav-link href="./compare.html">對照</a>
+        <a data-nav-link href="./principles.html">觀察重點</a>
+        <a data-nav-link href="./rules.html">規則</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="mx-auto max-w-6xl px-6 pb-12 pt-12 md:px-8 md:pt-16">
+      <p class="max-w-2xl text-base leading-8 text-mist">前端課用的對照教材。產品需求相同，差別只在有沒有把 frontend-design skill 交給模型。</p>
+      <h1 class="mt-5 max-w-3xl text-4xl font-medium leading-tight tracking-tight md:text-5xl">同一份日常紀錄，兩種生成結果</h1>
+      <p class="mt-6 max-w-2xl text-lg leading-8 text-mist">一側是直接請 AI 產出的儀表板；另一側是套用 <a class="text-leaf underline decoration-line underline-offset-4 hover:text-leaf-deep" href="https://agenticskills.io/skills/frontend-design">frontend-design</a> 之後，以自然綠為主色的極簡頁。兩邊使用同一組本週資料：閱讀、太極、慢跑、筆記、睡眠、飲水與待辦。</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="./compare.html" class="rounded-full bg-leaf px-6 py-3 text-base font-medium text-white hover:bg-leaf-deep">打開並排對照</a>
+        <a href="./principles.html" class="rounded-full border border-line bg-paper px-6 py-3 text-base font-medium text-moss hover:bg-wash">閱讀觀察重點</a>
+        <a href="./rules.html" class="rounded-full border border-line bg-paper px-6 py-3 text-base font-medium text-moss hover:bg-wash">打開規則範例</a>
+      </div>
+    </section>
+
+    <section class="mx-auto grid max-w-6xl gap-8 px-6 pb-16 md:grid-cols-2 md:px-8" aria-label="兩種生成結果預覽">
+      <figure class="space-y-4">
+        <figcaption class="flex items-baseline justify-between gap-3">
+          <span class="text-lg font-medium">直接生成</span>
+          <a href="./no-skill/index.html" class="text-base text-leaf hover:text-leaf-deep">單獨開啟</a>
+        </figcaption>
+        <div class="preview-frame">
+          <iframe title="直接由 AI 生成的日常紀錄頁" src="./no-skill/index.html" loading="lazy"></iframe>
+        </div>
+      </figure>
+      <figure class="space-y-4">
+        <figcaption class="flex items-baseline justify-between gap-3">
+          <span class="text-lg font-medium">套用 skill</span>
+          <a href="./with-skill/index.html" class="text-base text-leaf hover:text-leaf-deep">單獨開啟</a>
+        </figcaption>
+        <div class="preview-frame">
+          <iframe title="套用 frontend-design skill 的日常紀錄頁" src="./with-skill/index.html" loading="lazy"></iframe>
+        </div>
+      </figure>
+    </section>
+
+    <section class="border-t border-line bg-paper">
+      <div class="mx-auto max-w-6xl px-6 py-16 md:px-8">
+        <h2 class="text-2xl font-medium tracking-tight md:text-3xl">本週對照資料</h2>
+        <p class="mt-4 max-w-2xl text-base leading-8 text-mist">兩頁都用這組數字。比較時先確認資料有沒有被省略，再看層級與裝飾。</p>
+        <dl class="mt-8 grid grid-cols-2 gap-6 md:grid-cols-4">
+          <div>
+            <dt class="text-base text-mist">閱讀</dt>
+            <dd class="mt-2 text-2xl font-medium">12.5 小時</dd>
+            <p class="mt-1 text-base text-mist">4 次，讀到《金剛經》第三章</p>
+          </div>
+          <div>
+            <dt class="text-base text-mist">太極</dt>
+            <dd class="mt-2 text-2xl font-medium">98 bpm</dd>
+            <p class="mt-1 text-base text-mist">4 次，最近一次 42 分鐘</p>
+          </div>
+          <div>
+            <dt class="text-base text-mist">慢跑</dt>
+            <dd class="mt-2 text-2xl font-medium">18.2 公里</dd>
+            <p class="mt-1 text-base text-mist">4 次，最近一次 6.2 公里</p>
+          </div>
+          <div>
+            <dt class="text-base text-mist">筆記</dt>
+            <dd class="mt-2 text-2xl font-medium">7 篇</dd>
+            <p class="mt-1 text-base text-mist">其中 3 篇是課程紀錄</p>
+          </div>
+          <div>
+            <dt class="text-base text-mist">睡眠</dt>
+            <dd class="mt-2 text-2xl font-medium">6.8 小時</dd>
+            <p class="mt-1 text-base text-mist">本週平均</p>
+          </div>
+          <div>
+            <dt class="text-base text-mist">飲水</dt>
+            <dd class="mt-2 text-2xl font-medium">1.6 公升</dd>
+            <p class="mt-1 text-base text-mist">本週平均</p>
+          </div>
+          <div>
+            <dt class="text-base text-mist">待辦</dt>
+            <dd class="mt-2 text-2xl font-medium">2 項</dd>
+            <p class="mt-1 text-base text-mist">筆記與課程範例</p>
+          </div>
+          <div>
+            <dt class="text-base text-mist">期間</dt>
+            <dd class="mt-2 text-2xl font-medium">12/21–24</dd>
+            <p class="mt-1 text-base text-mist">本週已過四天</p>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="border-t border-line">
+      <div class="mx-auto grid max-w-6xl gap-10 px-6 py-16 md:grid-cols-[1.2fr_0.8fr] md:px-8">
+        <div>
+          <h2 class="text-2xl font-medium tracking-tight md:text-3xl">這堂課要看的不是「漂不漂亮」</h2>
+          <p class="mt-5 max-w-xl text-base leading-8 text-mist">學生要指出的是：焦點在哪、主色用了幾種、區塊是否搶戲、文案能不能幫人做事。技術上也要看有沒有用 Tailwind CSS v4、原生 JavaScript，以及用 querySelector 取代 getElementById。</p>
+        </div>
+        <ol class="space-y-6 text-base leading-8">
+          <li>
+            <p class="font-medium text-moss">先並排看</p>
+            <p class="mt-1 text-mist">同一寬度下比較密度、留白與按鈕數量。</p>
+          </li>
+          <li>
+            <p class="font-medium text-moss">再單獨打開</p>
+            <p class="mt-1 text-mist">把其中一頁放到完整視窗，感受它像不像可上線的產品。</p>
+          </li>
+          <li>
+            <p class="font-medium text-moss">最後對規範</p>
+            <p class="mt-1 text-mist">用觀察重點頁檢查畫面，再到規則頁複製提示，自己跑一次生成。完整專案可複製 with-skill。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-8 text-base text-mist md:flex-row md:items-center md:justify-between md:px-8">
+      <p>教材實作：HTML、JavaScript、Tailwind CSS v4</p>
+      <p>示範主色：自然綠 #2F6A4A</p>
+    </div>
+  </footer>
+
+  <script src="./js/site.js"></script>
+</body>
+</html>

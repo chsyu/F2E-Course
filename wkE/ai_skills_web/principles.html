@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>觀察重點｜日常紀錄對照課</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Noto Sans TC", ui-sans-serif, system-ui, sans-serif;
+      --color-canvas: #e7eee5;
+      --color-paper: #f6f9f5;
+      --color-wash: #d9e6d6;
+      --color-moss: #1b2e24;
+      --color-mist: #5a6b60;
+      --color-leaf: #2f6a4a;
+      --color-leaf-deep: #244f38;
+      --color-line: #d0d9ce;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-base text-moss min-h-screen antialiased">
+  <header class="border-b border-line">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-5 md:px-8">
+      <a href="./index.html" class="text-xl font-medium tracking-tight">日常紀錄對照課</a>
+      <button
+        type="button"
+        class="rounded-full border border-line bg-paper px-4 py-2 text-base md:hidden"
+        data-menu-button
+        aria-expanded="false"
+        aria-controls="site-menu"
+      >
+        選單
+      </button>
+      <nav class="hidden items-center gap-8 text-base text-mist md:flex" aria-label="主要頁面">
+        <a data-nav-link href="./index.html" class="hover:text-moss">課程</a>
+        <a data-nav-link href="./compare.html" class="hover:text-moss">對照</a>
+        <a data-nav-link href="./principles.html" class="hover:text-moss">觀察重點</a>
+        <a data-nav-link href="./rules.html" class="hover:text-moss">規則</a>
+      </nav>
+    </div>
+    <nav id="site-menu" data-menu-panel class="hidden border-t border-line px-6 py-4 text-base md:hidden" aria-label="行動版頁面">
+      <div class="flex flex-col gap-4 text-mist">
+        <a data-nav-link href="./index.html">課程</a>
+        <a data-nav-link href="./compare.html">對照</a>
+        <a data-nav-link href="./principles.html">觀察重點</a>
+        <a data-nav-link href="./rules.html">規則</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-3xl px-6 py-12 md:px-8 md:py-16">
+    <h1 class="text-4xl font-medium tracking-tight">觀察重點</h1>
+    <p class="mt-5 text-lg leading-8 text-mist">frontend-design skill 要模型避開常見的 AI 預設外觀，改依題目做出有立場的色票、字級與版面。下面把規範對回這次的日常紀錄頁。</p>
+
+    <section class="mt-12 space-y-6">
+      <article class="bg-paper px-6 py-7 md:px-8">
+        <h2 class="text-2xl font-medium">先確認產品是什麼</h2>
+        <p class="mt-4 text-base leading-8 text-mist">Skill 要求先辨識主題、使用者與頁面工作。這次的主題是個人日常紀錄，工作是讓人看懂本週狀態並新增一筆。直接生成卻做成「全方位數據中心」，主旨被行銷語氣蓋過。</p>
+      </article>
+
+      <article class="bg-paper px-6 py-7 md:px-8">
+        <h2 class="text-2xl font-medium">色票要有來源</h2>
+        <p class="mt-4 text-base leading-8 text-mist">課堂指定自然綠。套用 skill 的頁面只用一組低飽和綠與中性色：底色 <span class="text-moss">#E7EEE5</span>、紙面 <span class="text-moss">#F6F9F5</span>、主色 <span class="text-moss">#2F6A4A</span>、文字 <span class="text-moss">#1B2E24</span>。直接生成同時使用紫、粉、黃、青，顏色不再幫忙分辨層級。</p>
+      </article>
+
+      <article class="bg-paper px-6 py-7 md:px-8">
+        <h2 class="text-2xl font-medium">把大膽用在一處</h2>
+        <p class="mt-4 text-base leading-8 text-mist">Skill 要求克制：一個主行動，其餘安靜。套用後的頁面以「新增今日紀錄」為主，完成待辦是次要操作。直接生成同時放了立即開始、匯出報表、AI 建議、同步、清除、備份、分享、產生週報，每個按鈕都在搶注意力。</p>
+      </article>
+
+      <article class="bg-paper px-6 py-7 md:px-8">
+        <h2 class="text-2xl font-medium">結構要傳遞資訊</h2>
+        <p class="mt-4 text-base leading-8 text-mist">邊框、徽章、編號只有在能說明內容時才該出現。直接生成用彩色外框與狀態膠囊裝飾每一張卡；套用後的清單用細線分隔，優先事項才出現標記。</p>
+      </article>
+
+      <article class="bg-paper px-6 py-7 md:px-8">
+        <h2 class="text-2xl font-medium">字與文案從使用者出發</h2>
+        <p class="mt-4 text-base leading-8 text-mist">日常紀錄頁用無襯線即可，層級靠字級與字重，不必再套襯線製造「設計感」。內文維持 16px 上下，區塊要有清楚的內距。直接生成則常用過小的字、過緊的間距，以及 PRO DASHBOARD、歡迎回來這類通用產品口吻。</p>
+      </article>
+
+      <article class="bg-paper px-6 py-7 md:px-8">
+        <h2 class="text-2xl font-medium">常見的 AI 預設外觀</h2>
+        <p class="mt-4 text-base leading-8 text-mist">Skill 點名幾種不論題目都會出現的套路：紫藍漸層英雄區、深色底加霓虹強調、內容切成同一種圓角卡片、每張卡同一層陰影。直接生成的範例刻意保留這些特徵，方便課堂指認。</p>
+      </article>
+
+      <article class="bg-paper px-6 py-7 md:px-8">
+        <h2 class="text-2xl font-medium">同一組資料要能對得上</h2>
+        <p class="mt-4 text-base leading-8 text-mist">這次兩邊都有閱讀、太極、慢跑、筆記、睡眠、飲水、本週紀事與待辦。若某一頁漏了睡眠或飲水，比較的就不再只是設計，而是資料本身不完整。</p>
+      </article>
+
+      <article class="bg-paper px-6 py-7 md:px-8">
+        <h2 class="text-2xl font-medium">技術規範和設計規範分開</h2>
+        <p class="mt-4 text-base leading-8 text-mist">兩個練習資料夾都要遵守自己的 <code>tech/stack.md</code>：Tailwind CSS v4、原生 JavaScript、不用 jQuery，並用 <code>querySelector</code> 取代 <code>getElementById</code>。frontend-design 只管畫面，不管要不要改用其他框架。完整技術加設計規範都在 <code>with-skill/</code>，可直接複製成新專案。</p>
+      </article>
+    </section>
+
+    <section class="mt-10 bg-paper px-6 py-8 md:px-8">
+      <h2 class="text-2xl font-medium tracking-tight">課堂可用的兩段提示</h2>
+      <p class="mt-4 text-base leading-8 text-mist">請學生打開不同資料夾各跑一次，再回到對照頁檢查差異。完整步驟在規則頁。</p>
+
+      <div class="mt-8 space-y-8">
+        <div>
+          <h3 class="text-lg font-medium">在 no-skill 只描述功能</h3>
+          <pre class="mt-4 overflow-x-auto bg-canvas px-5 py-5 text-base leading-8 text-moss">做一個生活數據儀表板，顯示閱讀時數、太極心率、慢跑距離、筆記數量、睡眠、飲水、本週紀事與今日待辦。使用 HTML、Tailwind CSS，畫面要現代、專業。</pre>
+        </div>
+        <div>
+          <h3 class="text-lg font-medium">在 with-skill 生成日常紀錄頁</h3>
+          <pre class="mt-4 overflow-x-auto bg-canvas px-5 py-5 text-base leading-8 text-moss">做一個個人日常紀錄頁，資料同上。
+主色使用自然綠，走極簡風格。
+只保留一個主行動：新增今日紀錄。
+用留白與字級建立層級，避免漸層、霓虹色與裝飾性徽章。</pre>
+        </div>
+      </div>
+    </section>
+
+    <p class="mt-12 flex flex-wrap gap-3">
+      <a href="./compare.html" class="inline-block rounded-full bg-leaf px-6 py-3 text-base font-medium text-white hover:bg-leaf-deep">回到並排對照</a>
+      <a href="./rules.html" class="inline-block rounded-full border border-line bg-paper px-6 py-3 text-base font-medium text-moss hover:bg-wash">打開規則範例</a>
+    </p>
+  </main>
+
+  <script src="./js/site.js"></script>
+</body>
+</html>

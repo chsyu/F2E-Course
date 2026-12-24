@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>規則範例｜日常紀錄對照課</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Noto Sans TC", ui-sans-serif, system-ui, sans-serif;
+      --color-canvas: #e7eee5;
+      --color-paper: #f6f9f5;
+      --color-wash: #d9e6d6;
+      --color-moss: #1b2e24;
+      --color-mist: #5a6b60;
+      --color-leaf: #2f6a4a;
+      --color-leaf-deep: #244f38;
+      --color-line: #d0d9ce;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-base text-moss min-h-screen antialiased">
+  <header class="border-b border-line">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-5 md:px-8">
+      <a href="./index.html" class="text-xl font-medium tracking-tight">日常紀錄對照課</a>
+      <button
+        type="button"
+        class="rounded-full border border-line bg-paper px-4 py-2 text-base md:hidden"
+        data-menu-button
+        aria-expanded="false"
+        aria-controls="site-menu"
+      >
+        選單
+      </button>
+      <nav class="hidden items-center gap-8 text-base text-mist md:flex" aria-label="主要頁面">
+        <a data-nav-link href="./index.html" class="hover:text-moss">課程</a>
+        <a data-nav-link href="./compare.html" class="hover:text-moss">對照</a>
+        <a data-nav-link href="./principles.html" class="hover:text-moss">觀察重點</a>
+        <a data-nav-link href="./rules.html" class="hover:text-moss">規則</a>
+      </nav>
+    </div>
+    <nav id="site-menu" data-menu-panel class="hidden border-t border-line px-6 py-4 text-base md:hidden" aria-label="行動版頁面">
+      <div class="flex flex-col gap-4 text-mist">
+        <a data-nav-link href="./index.html">課程</a>
+        <a data-nav-link href="./compare.html">對照</a>
+        <a data-nav-link href="./principles.html">觀察重點</a>
+        <a data-nav-link href="./rules.html">規則</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-3xl px-6 py-12 md:px-8 md:py-16">
+    <h1 class="text-4xl font-medium tracking-tight">規則範例</h1>
+    <p class="mt-5 text-lg leading-8 text-mist">無規則練習在 <code>no-skill/</code>，完整規範專案在 <code>with-skill/</code>。兩邊都有自己的 <code>tech/stack.md</code>。設計規範只放在 <code>with-skill/rules/frontend-design.md</code>。之後可直接複製 <code>with-skill/</code> 當新專案。</p>
+
+    <section class="mt-10 bg-paper px-6 py-8 md:px-8">
+      <h2 class="text-2xl font-medium">學生怎麼用</h2>
+      <ol class="mt-5 list-decimal space-y-3 pl-6 text-base leading-8 text-mist">
+        <li>用 Cursor 打開 <code>no-skill/</code>，貼上提示 A。</li>
+        <li>用 Cursor 打開 <code>with-skill/</code>，貼上提示 B 或 C。</li>
+        <li>回到對照頁，比較主色、字級、內距與主行動。</li>
+        <li>要開新專案時，複製 <code>with-skill/</code>。</li>
+      </ol>
+      <p class="mt-5 text-base leading-8 text-mist">兩個練習要打開不同資料夾。不要在整個專案根目錄裡切換要不要套用規則。</p>
+    </section>
+
+    <section class="mt-6 bg-paper px-6 py-8 md:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-2xl font-medium">給 AI 的技術規範</h2>
+        <button type="button" class="rounded-full border border-line px-4 py-2 text-base text-moss hover:bg-wash" data-copy="rules-tech">複製技術規範</button>
+      </div>
+      <p class="mt-3 text-base text-mist">完整檔案在 <code>with-skill/tech/stack.md</code>。這份規範放在技術文件，不放進 frontend-design。複製 <code>with-skill/</code> 時會一起帶走。</p>
+      <pre id="rules-tech" class="mt-5 overflow-x-auto bg-canvas px-5 py-5 text-base leading-8 text-moss whitespace-pre-wrap">使用 HTML、Tailwind CSS v4、原生 JavaScript。
+不要使用 jQuery。
+用 document.querySelector 與 document.querySelectorAll 選取元素。
+不要使用 document.getElementById、getElementsByClassName、getElementsByName、getElementsByTagName。
+要用 querySelector 取代 getElementById 這類舊的選取方式。
+用 addEventListener 綁定事件。
+變數預設用 const，需要改值才用 let，不要用 var。
+陳述式結尾加分號，控制結構都要加大括號。
+JavaScript 寫法參考 Google JavaScript Style Guide 的部分規則：
+https://google.github.io/styleguide/jsguide.html</pre>
+    </section>
+
+    <section class="mt-6 bg-paper px-6 py-8 md:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-2xl font-medium">給 AI 的設計規範</h2>
+        <button type="button" class="rounded-full border border-line px-4 py-2 text-base text-moss hover:bg-wash" data-copy="rules-skill">複製規則</button>
+      </div>
+      <p class="mt-3 text-base text-mist">完整檔案在 <code>with-skill/rules/frontend-design.md</code>。打開 <code>with-skill/</code> 後，AI 會讀這份規範。</p>
+      <pre id="rules-skill" class="mt-5 overflow-x-auto bg-canvas px-5 py-5 text-base leading-8 text-moss whitespace-pre-wrap">請先確認產品、使用者、這頁要完成的事，以及必要資料。
+第一輪只交出色票、字體、版面與原則，確認後再寫程式。
+
+色票：4 到 6 個有名字的色值。
+字體：全站無襯線，層級靠字級與字重。
+版面：區塊順序、對齊、主按鈕位置。
+原則：這頁要拿掉哪些裝飾。
+
+主色使用自然綠，走極簡風格。
+內文不小於 16px。
+區塊要有清楚的 margin 與 padding。
+只保留一個主行動。
+技術只用 HTML、JavaScript、Tailwind CSS v4。
+
+避免紫藍漸層、霓虹色、過小字級、過緊間距、多餘徽章，以及「歡迎回來」這類通用產品口吻。
+完成後自評：產品是否清楚、主色是否只有一組、字級與內距是否足夠、有沒有多餘裝飾。</pre>
+    </section>
+
+    <section class="mt-6 bg-paper px-6 py-8 md:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-2xl font-medium">提示 A：只描述功能</h2>
+        <button type="button" class="rounded-full border border-line px-4 py-2 text-base text-moss hover:bg-wash" data-copy="prompt-a">複製提示</button>
+      </div>
+      <pre id="prompt-a" class="mt-5 overflow-x-auto bg-canvas px-5 py-5 text-base leading-8 text-moss whitespace-pre-wrap">做一個生活數據儀表板，顯示閱讀時數、太極心率、慢跑距離、筆記數量、睡眠、飲水、本週紀事與今日待辦。使用 HTML、Tailwind CSS，畫面要現代、專業。</pre>
+    </section>
+
+    <section class="mt-6 bg-paper px-6 py-8 md:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-2xl font-medium">提示 B：加上規則</h2>
+        <button type="button" class="rounded-full border border-line px-4 py-2 text-base text-moss hover:bg-wash" data-copy="prompt-b">複製提示</button>
+      </div>
+      <pre id="prompt-b" class="mt-5 overflow-x-auto bg-canvas px-5 py-5 text-base leading-8 text-moss whitespace-pre-wrap">做一個個人日常紀錄頁，資料如下：
+- 閱讀 12.5 小時
+- 太極平均心率 98 bpm
+- 慢跑 18.2 公里
+- 筆記 7 篇，其中 3 篇是課程紀錄
+- 平均睡眠 6.8 小時
+- 平均飲水 1.6 公升
+- 本週紀事：12 月 21 日至 24 日
+- 今日待辦：整理《金剛經》第三章筆記、檢視前端課程範例程式
+
+主色使用自然綠，走極簡風格。
+只保留一個主行動：新增今日紀錄。
+使用 HTML、JavaScript、Tailwind CSS v4。</pre>
+    </section>
+
+    <section class="mt-6 bg-paper px-6 py-8 md:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-2xl font-medium">提示 C：完整設計流程</h2>
+        <button type="button" class="rounded-full border border-line px-4 py-2 text-base text-moss hover:bg-wash" data-copy="prompt-c">複製提示</button>
+      </div>
+      <pre id="prompt-c" class="mt-5 overflow-x-auto bg-canvas px-5 py-5 text-base leading-8 text-moss whitespace-pre-wrap">先不要寫程式。
+
+產品：個人晨間日常紀錄。
+使用者要完成的事：看懂本週狀態，並新增今日紀錄。
+資料：閱讀 12.5 小時、太極心率 98 bpm、慢跑 18.2 公里、筆記 7 篇、睡眠 6.8 小時、飲水 1.6 公升、本週紀事、今日待辦 2 項。
+視覺：極簡、自然綠、無襯線、內文不小於 16px、區塊要有內距。
+技術：HTML + JavaScript + Tailwind CSS v4。
+
+第一步只交出：產品理解、色票、字體、版面、要避免的 AI 預設。
+我確認計畫後，再生成頁面。
+完成後請依規則自評，並列出你改過的地方。</pre>
+    </section>
+
+    <p class="mt-12 flex flex-wrap gap-3">
+      <a href="./compare.html" class="inline-block rounded-full bg-leaf px-6 py-3 text-base font-medium text-white hover:bg-leaf-deep">回到並排對照</a>
+      <span class="inline-block px-1 py-3 text-base text-mist">上課說明在 teaching/上課說明.md，完整提示在 teaching/prompts.md</span>
+    </p>
+  </main>
+
+  <script src="./js/site.js"></script>
+</body>
+</html>

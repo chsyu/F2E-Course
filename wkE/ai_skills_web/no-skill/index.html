@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>直接生成｜生活數據中心</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-slate-950 text-white min-h-screen font-sans">
+  <div data-sample-bar hidden class="bg-amber-300 px-4 py-3 text-center text-sm font-bold text-black">
+    課堂樣本：未加入 skill 的直接生成結果
+    <a href="../compare.html" class="ml-2 underline">回到對照</a>
+  </div>
+
+  <div class="mx-auto max-w-5xl p-4">
+    <div class="mb-3 flex flex-col gap-3 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 p-4 shadow-lg shadow-purple-500/30 md:flex-row md:items-center md:justify-between">
+      <div>
+        <span class="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">PRO DASHBOARD v2.0</span>
+        <h1 class="mt-1 font-serif text-xl font-bold">歡迎回來！您的全方位生活數據中心</h1>
+        <p class="text-[11px] text-purple-100">即時追蹤閱讀進度、運動心率、專注時間、睡眠、飲水與每日任務達成率。</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button class="rounded-lg bg-yellow-400 px-3 py-1.5 text-xs font-bold text-black shadow">立即開始</button>
+        <button class="rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-bold text-white shadow">匯出報表</button>
+        <button class="rounded-lg bg-white px-3 py-1.5 text-xs font-bold text-purple-700 shadow">AI 建議</button>
+      </div>
+    </div>
+
+    <div class="mb-3 grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-6">
+      <div class="rounded-lg border border-indigo-500/50 bg-slate-900 p-3">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-bold text-indigo-300">閱讀時間</span>
+          <span class="rounded bg-green-500/20 px-1.5 text-[9px] text-green-400">+24%</span>
+        </div>
+        <div class="mt-1 font-serif text-lg font-bold">12.5 hrs</div>
+        <div class="mt-0.5 text-[9px] text-slate-400">較上週增加 2.4 小時</div>
+      </div>
+      <div class="rounded-lg border border-pink-500/50 bg-slate-900 p-3">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-bold text-pink-300">太極拳練習</span>
+          <span class="rounded bg-red-500/20 px-1.5 text-[9px] text-red-400">目標中</span>
+        </div>
+        <div class="mt-1 font-serif text-lg font-bold">98 bpm</div>
+        <div class="mt-0.5 text-[9px] text-slate-400">平均心率區間極佳</div>
+      </div>
+      <div class="rounded-lg border border-amber-500/50 bg-slate-900 p-3">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-bold text-amber-300">慢跑距離</span>
+          <span class="rounded bg-blue-500/20 px-1.5 text-[9px] text-blue-400">新紀錄</span>
+        </div>
+        <div class="mt-1 font-serif text-lg font-bold">18.2 km</div>
+        <div class="mt-0.5 text-[9px] text-slate-400">本週已完成 4 次</div>
+      </div>
+      <div class="rounded-lg border border-cyan-500/50 bg-slate-900 p-3">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-bold text-cyan-300">筆記輸出</span>
+          <span class="rounded bg-purple-500/20 px-1.5 text-[9px] text-purple-400">進行中</span>
+        </div>
+        <div class="mt-1 font-serif text-lg font-bold">7 篇</div>
+        <div class="mt-0.5 text-[9px] text-slate-400">包含 3 篇專案紀錄</div>
+      </div>
+      <div class="rounded-lg border border-violet-500/50 bg-slate-900 p-3">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-bold text-violet-300">平均睡眠</span>
+          <span class="rounded bg-fuchsia-500/20 px-1.5 text-[9px] text-fuchsia-300">普通</span>
+        </div>
+        <div class="mt-1 font-serif text-lg font-bold">6.8 hrs</div>
+        <div class="mt-0.5 text-[9px] text-slate-400">比目標少 0.7 小時</div>
+      </div>
+      <div class="rounded-lg border border-lime-500/50 bg-slate-900 p-3">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-bold text-lime-300">平均飲水</span>
+          <span class="rounded bg-teal-500/20 px-1.5 text-[9px] text-teal-300">達標</span>
+        </div>
+        <div class="mt-1 font-serif text-lg font-bold">1.6 L</div>
+        <div class="mt-0.5 text-[9px] text-slate-400">連續 3 天達標</div>
+      </div>
+    </div>
+
+    <div class="mb-3 grid grid-cols-1 gap-2 md:grid-cols-2">
+      <div class="rounded-lg border border-slate-700 bg-slate-900 p-3">
+        <h2 class="mb-2 font-serif text-sm font-bold text-indigo-400">今日待辦與學習清單</h2>
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between rounded border border-slate-600 bg-slate-800 p-2">
+            <span class="text-xs">整理《金剛經》第三章筆記</span>
+            <span class="rounded bg-orange-500 px-1.5 py-0.5 text-[9px] font-bold text-white">高優先</span>
+          </div>
+          <div class="flex items-center justify-between rounded border border-slate-600 bg-slate-800 p-2">
+            <span class="text-xs">檢視前端課程範例程式</span>
+            <span class="rounded bg-sky-500 px-1.5 py-0.5 text-[9px] font-bold text-white">進行中</span>
+          </div>
+        </div>
+      </div>
+      <div class="rounded-lg border border-slate-700 bg-slate-900 p-3">
+        <h2 class="mb-2 font-serif text-sm font-bold text-emerald-400">系統狀態與快捷操作</h2>
+        <div class="flex flex-wrap gap-1.5">
+          <button class="rounded bg-indigo-600 px-2.5 py-1 text-[10px] font-bold">同步資料</button>
+          <button class="rounded bg-rose-600 px-2.5 py-1 text-[10px] font-bold">清除快取</button>
+          <button class="rounded bg-teal-600 px-2.5 py-1 text-[10px] font-bold">備份雲端</button>
+          <button class="rounded bg-amber-600 px-2.5 py-1 text-[10px] font-bold">分享進度</button>
+          <button class="rounded bg-fuchsia-600 px-2.5 py-1 text-[10px] font-bold">產生週報</button>
+        </div>
+        <p class="mt-3 text-[10px] text-slate-400">系統連線正常 · 上次同步 2 分鐘前 · AI 建議已更新</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-2 md:grid-cols-2">
+      <div class="rounded-lg border border-slate-700 bg-slate-900 p-3">
+        <h2 class="mb-2 font-serif text-sm font-bold text-pink-400">本週活動時間軸</h2>
+        <div class="space-y-1.5 text-[11px] text-slate-300">
+          <p>12/21 · 晨跑 4.8 km · <span class="text-emerald-400">完成</span></p>
+          <p>12/22 · 太極 42 分鐘 · 心率 96 · <span class="text-sky-400">穩定</span></p>
+          <p>12/23 · 閱讀 3.5 hrs · 筆記 1 篇 · <span class="text-amber-400">專注</span></p>
+          <p>12/24 · 晨跑 6.2 km · 準備第三章 · <span class="text-purple-400">進行中</span></p>
+        </div>
+      </div>
+      <div class="rounded-lg border border-slate-700 bg-slate-900 p-3">
+        <h2 class="mb-2 font-serif text-sm font-bold text-cyan-400">本週細節數據</h2>
+        <div class="grid grid-cols-2 gap-2 text-[11px]">
+          <div class="rounded border border-slate-700 bg-slate-800 p-2">閱讀次數 <span class="float-right font-bold text-indigo-300">4</span></div>
+          <div class="rounded border border-slate-700 bg-slate-800 p-2">太極次數 <span class="float-right font-bold text-pink-300">4</span></div>
+          <div class="rounded border border-slate-700 bg-slate-800 p-2">最近慢跑 <span class="float-right font-bold text-amber-300">6.2 km</span></div>
+          <div class="rounded border border-slate-700 bg-slate-800 p-2">課程筆記 <span class="float-right font-bold text-cyan-300">3 篇</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/site.js"></script>
+</body>
+</html>

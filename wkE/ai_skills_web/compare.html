@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>並排對照｜日常紀錄對照課</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Noto Sans TC", ui-sans-serif, system-ui, sans-serif;
+      --color-canvas: #e7eee5;
+      --color-paper: #f6f9f5;
+      --color-wash: #d9e6d6;
+      --color-moss: #1b2e24;
+      --color-mist: #5a6b60;
+      --color-leaf: #2f6a4a;
+      --color-leaf-deep: #244f38;
+      --color-line: #d0d9ce;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-base text-moss min-h-screen antialiased">
+  <header class="border-b border-line">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-5 md:px-8">
+      <a href="./index.html" class="text-xl font-medium tracking-tight">日常紀錄對照課</a>
+      <button
+        type="button"
+        class="rounded-full border border-line bg-paper px-4 py-2 text-base md:hidden"
+        data-menu-button
+        aria-expanded="false"
+        aria-controls="site-menu"
+      >
+        選單
+      </button>
+      <nav class="hidden items-center gap-8 text-base text-mist md:flex" aria-label="主要頁面">
+        <a data-nav-link href="./index.html" class="hover:text-moss">課程</a>
+        <a data-nav-link href="./compare.html" class="hover:text-moss">對照</a>
+        <a data-nav-link href="./principles.html" class="hover:text-moss">觀察重點</a>
+        <a data-nav-link href="./rules.html" class="hover:text-moss">規則</a>
+      </nav>
+    </div>
+    <nav id="site-menu" data-menu-panel class="hidden border-t border-line px-6 py-4 text-base md:hidden" aria-label="行動版頁面">
+      <div class="flex flex-col gap-4 text-mist">
+        <a data-nav-link href="./index.html">課程</a>
+        <a data-nav-link href="./compare.html">對照</a>
+        <a data-nav-link href="./principles.html">觀察重點</a>
+        <a data-nav-link href="./rules.html">規則</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-6 py-12 md:px-8 md:py-14" data-compare>
+    <h1 class="text-4xl font-medium tracking-tight">並排對照</h1>
+    <p class="mt-4 max-w-2xl text-lg leading-8 text-mist">兩頁使用同一組資料：閱讀 12.5 小時、太極 98 bpm、慢跑 18.2 公里、筆記 7 篇、睡眠 6.8 小時、飲水 1.6 公升，以及今日待辦。切換檢視方式與寬度，比較資訊層級有沒有被裝飾蓋過。</p>
+
+    <section class="mt-8 bg-paper px-6 py-6 md:px-8">
+      <h2 class="text-xl font-medium">對照時可以一起看的項目</h2>
+      <ul class="mt-4 grid gap-3 text-base leading-8 text-mist md:grid-cols-2">
+        <li>同一筆資料有沒有兩邊都出現</li>
+        <li>主色是一組，還是每張卡片一種顏色</li>
+        <li>主行動是一個，還是同時出現很多按鈕</li>
+        <li>字級是否小到不容易讀</li>
+        <li>區塊有沒有足夠內距</li>
+        <li>有規則的頁面能否新增紀錄、完成待辦</li>
+      </ul>
+    </section>
+
+    <div class="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+      <div class="flex flex-wrap gap-3" role="group" aria-label="對照模式">
+        <button type="button" data-mode="both" aria-pressed="true" class="rounded-full bg-leaf px-5 py-2.5 text-base text-white">並排</button>
+        <button type="button" data-mode="direct" aria-pressed="false" class="rounded-full bg-paper px-5 py-2.5 text-base text-moss">只看直接生成</button>
+        <button type="button" data-mode="skill" aria-pressed="false" class="rounded-full bg-paper px-5 py-2.5 text-base text-moss">只看套用 skill</button>
+      </div>
+      <div class="flex flex-wrap gap-3" role="group" aria-label="預覽寬度">
+        <button type="button" data-device="desktop" aria-pressed="true" class="rounded-full bg-leaf px-5 py-2.5 text-base text-white">依欄寬</button>
+        <button type="button" data-device="phone" aria-pressed="false" class="rounded-full bg-paper px-5 py-2.5 text-base text-moss">手機寬度</button>
+      </div>
+    </div>
+
+    <div class="mt-10 grid gap-8 md:grid-cols-2" data-compare-grid>
+      <section data-pane="direct" class="space-y-4">
+        <div class="flex items-baseline justify-between gap-3">
+          <h2 class="text-lg font-medium">直接生成</h2>
+          <a href="./no-skill/index.html" class="text-base text-leaf hover:text-leaf-deep">完整頁面</a>
+        </div>
+        <div class="preview-frame" data-preview>
+          <iframe title="直接由 AI 生成的日常紀錄頁" src="./no-skill/index.html"></iframe>
+        </div>
+      </section>
+      <section data-pane="skill" class="space-y-4">
+        <div class="flex items-baseline justify-between gap-3">
+          <h2 class="text-lg font-medium">套用 skill</h2>
+          <a href="./with-skill/index.html" class="text-base text-leaf hover:text-leaf-deep">完整頁面</a>
+        </div>
+        <div class="preview-frame" data-preview>
+          <iframe title="套用 frontend-design skill 的日常紀錄頁" src="./with-skill/index.html"></iframe>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="./js/site.js"></script>
+</body>
+</html>
